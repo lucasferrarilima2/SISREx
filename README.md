@@ -90,7 +90,6 @@ SISREx/
 │   ├── home.html         # dashboard (cadastro, reconhecimento, logs)
 │   ├── models/           # pesos dos modelos do face-api.js
 │   ├── img/
-│   └── css/
 └── docs/
     └── demo.gif          # demonstração do sistema em funcionamento
 ```
