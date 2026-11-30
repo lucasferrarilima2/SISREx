@@ -14,8 +14,8 @@ CPOR de São Paulo (Exército Brasileiro), em 2025.
 
 ## Funcionalidades
 
-- **Cadastro de pessoal** com matrícula, posto, nome, CPF e captura de foto pela webcam
-- **Extração de descritor facial** (128 dimensões) no momento do cadastro
+- **Reconhecimento pela câmera sob demanda**: ao registrar entrada ou saída, o rosto capturado é comparado com a base cadastrada
+- **Controle de entrada e saída** por botões dedicados, com registro do tipo de movimentação
 - **Reconhecimento em tempo real** pela câmera, com comparação contra a base cadastrada
 - **Controle de entrada e saída**, alternando automaticamente o tipo de registro por pessoa
 - **Log de acessos** com data, hora, nome, posto e tipo de movimentação
@@ -32,8 +32,9 @@ sobre TensorFlow.js para detecção e reconhecimento facial no navegador.
 Modelos utilizados: `tinyFaceDetector` (detecção), `faceLandmark68Net` (pontos de referência)
 e `faceRecognitionNet` (geração do descritor).
 
-O reconhecimento roda inteiramente no navegador: a imagem do rosto nunca trafega pela rede,
-apenas o descritor de 128 dimensões é persistido.
+A detecção e a extração do descritor rodam no navegador. Na versão atual, a foto
+de cadastro (base64) é enviada ao back-end e persistida junto com o descritor
+de 128 dimensões em `people.json`.
 
 **Back-end**
 Node.js com Express, expondo uma API REST e servindo os arquivos estáticos do front-end.
@@ -121,6 +122,9 @@ e o que eu faria diferente hoje:
 - **Um único descritor por pessoa.** A precisão do reconhecimento melhora bastante com várias
   capturas por indivíduo, em ângulos e condições de luz diferentes.
 - **Sem testes automatizados.**
+- - **Foto armazenada junto ao descritor.** Para minimizar dado biométrico, o ideal seria persistir só o descritor e descartar a imagem após o cadastro.
+- **Sem detecção de vivacidade (liveness).** Uma foto da pessoa exibida na tela de um celular pode ser aceita. O próximo passo seria checagem de piscada/movimento ou câmera de profundidade.
+- **Limiar de similaridade padrão (0,6).** Usa o valor default do `FaceMatcher`, sem calibração para o ambiente.
 
 O projeto é de 2025 e está mantido como estava na entrega. As limitações acima refletem o
 que eu mudaria hoje.
