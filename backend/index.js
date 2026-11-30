@@ -1,4 +1,4 @@
-// backend/index.js (CORRIGIDO)
+// backend/index.js 
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -23,7 +23,7 @@ if (!fs.existsSync(logsFilePath)) {
 }
 
 // ===================================
-// ROTAS DA API (Nenhuma mudança aqui)
+// ROTAS DA API
 // ===================================
 
 // Rota para SALVAR a lista de pessoas
@@ -75,7 +75,7 @@ app.post('/logs/clear', (req, res) => {
 
 
 // ===================================
-// SERVINDO O FRONTEND (AQUI ESTÁ A MUDANÇA)
+// SERVINDO O FRONTEND 
 // ===================================
 
 // 1. Define a pasta 'frontend' como a fonte dos arquivos estáticos (CSS, JS, imagens)
